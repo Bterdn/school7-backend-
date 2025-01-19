@@ -1,0 +1,24 @@
+{
+    "products": [
+        {
+            "id": 1,
+            "name": "Adidas T-X",
+            "price": 42000,
+            "gender": "er",
+            "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_GuYSa67ddX3Q1e6Ohfe6_PKRy9qJjeSUdVc5sOVvixijZo1P1Uk8d5i_Za9y-ROE_mw&usqp=CAU",
+            "category": "mens",
+            "title": "Orig tsamts",
+            "description": "Jinken erchuudiin tsamts"
+        },
+        {
+            "id": 1,
+            "name": "Adidas T-X",
+            "price": 42000,
+            "gender": "er",
+            "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_GuYSa67ddX3Q1e6Ohfe6_PKRy9qJjeSUdVc5sOVvixijZo1P1Uk8d5i_Za9y-ROE_mw&usqp=CAU",
+            "category": "mens",
+            "title": "Orig tsamts",
+            "description": "Jinken erchuudiin tsamts"
+        }
+    ]
+}
