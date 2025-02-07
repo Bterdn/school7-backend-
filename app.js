@@ -2,6 +2,7 @@ const express = require('express');
 const bodyParser = require('body-parser');
 
 const { getStoredProducts, storeProducts } = require('./data/products');
+const { getStoredUsers, storeUsers } = require('./data/users');
 
 const app = express();
 
@@ -15,6 +16,8 @@ app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   next();
 });
+
+// -- Product service
 
 app.get('/products', async (req, res) => {
   const storedProducts = await getStoredProducts();
@@ -38,6 +41,42 @@ app.post('/products', async (req, res) => {
   const updatedProducts = [newProduct, ...existingProducts];
   await storeProducts(updatedProducts);
   res.status(201).json({ message: 'Stored new products.', products: newProduct });
+});
+
+// -- User service
+
+app.get('/users', async (req, res) => {
+  const storedUsers = await getStoredUsers();
+  await new Promise((resolve, reject) => setTimeout(() => resolve(), 1500));
+  res.json({ users: storedUsers });
+});
+
+// ----- 2
+app.get('/users/:id', async (req, res) => {
+  const storedUsers = await getStoredUsers();
+  const user = storedUsers.find((user) => user.id === req.params.id);
+  res.json({ user });
+});
+
+
+// ----- 3
+app.post('/users', async (req, res) => {
+  const existingUsers = await getStoredUsers();
+  const userData = req.body;
+  const newUser = {
+    ...userData,
+    id: Math.random().toString(),
+  };
+  const updatedUser = [newUser, ...existingUsers];
+  await storeUsers(updatedUser);
+  res.status(201).json({ message: 'Stored new user.', users: newUser });
+});
+
+app.post('/user/auth', async (req, res) => {
+  const existingUsers = await getStoredUsers();
+  const user = existingUsers.find((user) => user.email == req.params.email && user.password == req.params.password);
+  
+  res.status(200).json({ message: 'Valid user.', user: user });
 });
 
 app.listen(8080);
