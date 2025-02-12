@@ -73,10 +73,17 @@ app.post('/users', async (req, res) => {
 });
 
 app.post('/user/auth', async (req, res) => {
+  let userExist = false;
   const existingUsers = await getStoredUsers();
-  const user = existingUsers.find((user) => user.email == req.params.email && user.password == req.params.password);
-  
-  res.status(200).json({ message: 'Valid user.', user: user });
+
+  userExist = existingUsers.some((user) => user.email == req.params.email && user.password == req.params.password);
+
+  if (userExist) {
+    const user = existingUsers.find((user) => user.email == req.params.email && user.password == req.params.password);
+    res.status(200).json({ message: 'Valid user.', user: user });
+  } else {
+    res.status(404).json({ message: 'User not found.', user: null });
+  }
 });
 
 app.listen(8080);
