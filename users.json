@@ -1,1 +1,25 @@
-{"users":[{"email":"bymbaa@gmail.com","password":"pass123","firstname":"byambaa","lastname":"bold","id":"0.8054339040212659"},{"email":"bold@gmail.com","password":"p1234","firstname":"bold","lastname":"ankhbatar","id":"0.00736592247388268"},{"email":"bb@gmail.com","password":"password123","firstname":"bat","lastname":"bayar","id":"0.5224018313246688"}]}
+{
+    "users": [
+        {
+            "email": "bymbaa@gmail.com",
+            "password": "pass123",
+            "firstname": "byambaa",
+            "lastname": "bold",
+            "id": "0.8054339040212659"
+        },
+        {
+            "email": "bold@gmail.com",
+            "password": "p1234",
+            "firstname": "bold",
+            "lastname": "ankhbatar",
+            "id": "0.00736592247388268"
+        },
+        {
+            "email": "bb@gmail.com",
+            "password": "password123",
+            "firstname": "bat",
+            "lastname": "bayar",
+            "id": "0.5224018313246688"
+        }
+    ]
+}

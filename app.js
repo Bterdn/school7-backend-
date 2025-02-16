@@ -1,8 +1,10 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 
+const fs = require('fs').promises;
 const { getStoredProducts, storeProducts } = require('./data/products');
 const { getStoredUsers, storeUsers } = require('./data/users');
+const { getStoredCollect, storeCollect } = require('./data/collect');
 
 const app = express();
 
@@ -76,14 +78,63 @@ app.post('/user/auth', async (req, res) => {
   let userExist = false;
   const existingUsers = await getStoredUsers();
 
-  userExist = existingUsers.some((user) => user.email == req.params.email && user.password == req.params.password);
+  userExist = existingUsers.some((user) => user.email == req.body.email && user.password == req.body.password);
+  console.log(req.params.email)
+  console.log(req.params.password)
 
   if (userExist) {
-    const user = existingUsers.find((user) => user.email == req.params.email && user.password == req.params.password);
+    const user = existingUsers.find((user) => user.email == req.body.email && user.password == req.body.password);
     res.status(200).json({ message: 'Valid user.', user: user });
   } else {
     res.status(404).json({ message: 'User not found.', user: null });
   }
 });
+
+
+// Collect Api's
+
+app.get('/collect', async (req, res) => {
+  const storedCollect = await getStoredCollect();
+  await new Promise((resolve, reject) => setTimeout(() => resolve(), 1500));
+  res.json({ data: storedCollect });
+});
+
+app.get('/collect/:collectName', async (req, res) => {
+  const collectName = req.params.collectName;
+  const existingCollect = await getStoredCollect();
+
+  if (!existingCollect[collectName]) {
+    return res.status(404).json({ message: `No collection found for "${collectName}"` });
+  }
+
+  res.json({ collectName, data: existingCollect[collectName] });
+});
+
+app.post('/collect', async (req, res) => {
+  const collectName = req.body.collectName;
+  const collectData = req.body.data || [];
+
+  if (!collectName || !Array.isArray(collectData)) {
+    return res.status(400).json({ message: 'Invalid request. collectName must be a string, and data must be an array.' });
+  }
+
+  const existingCollect = await getStoredCollect();
+
+  if (!existingCollect[collectName]) {
+    existingCollect[collectName] = [];
+  }
+
+  let newCollect = collectData.map(item => ({
+    ...item,
+    id: Math.random().toString()
+  }));
+
+  existingCollect[collectName] = [...existingCollect[collectName], ...newCollect];
+
+  await fs.writeFile('collect.json', JSON.stringify(existingCollect, null, 2));
+
+  res.status(201).json({ message: 'Stored new products.', collect: existingCollect[collectName] });
+});
+
 
 app.listen(8080);
