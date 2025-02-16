@@ -136,5 +136,59 @@ app.post('/collect', async (req, res) => {
   res.status(201).json({ message: 'Stored new products.', collect: existingCollect[collectName] });
 });
 
+app.put('/collect/:collectName/:id', async (req, res) => {
+  const { collectName, id } = req.params;
+  const updatedData = req.body;
+
+  if (!updatedData || typeof updatedData !== 'object') {
+    return res.status(400).json({ message: 'Invalid request. Data must be an object.' });
+  }
+
+  const existingCollect = await getStoredCollect();
+
+  if (!existingCollect[collectName]) {
+    return res.status(404).json({ message: `Collection '${collectName}' not found.` });
+  }
+
+  let collection = existingCollect[collectName];
+  const itemIndex = collection.findIndex(item => item.id === id);
+
+  if (itemIndex === -1) {
+    return res.status(404).json({ message: `Item with id '${id}' not found in '${collectName}'.` });
+  }
+
+  collection[itemIndex] = { ...collection[itemIndex], ...updatedData };
+
+  await fs.writeFile('collect.json', JSON.stringify(existingCollect, null, 2));
+
+  res.json({ message: `Item '${id}' updated in '${collectName}'.`, updatedItem: collection[itemIndex] });
+});
+
+app.delete('/collect/:collectName/:id', async (req, res) => {
+  const { collectName, id } = req.params;
+
+  const existingCollect = await getStoredCollect();
+
+  if (!existingCollect[collectName]) {
+    return res.status(404).json({ message: `Collection '${collectName}' not found.` });
+  }
+
+  let collection = existingCollect[collectName];
+  const itemIndex = collection.findIndex(item => item.id === id);
+
+  if (itemIndex === -1) {
+    return res.status(404).json({ message: `Item with id '${id}' not found in '${collectName}'.` });
+  }
+  collection.splice(itemIndex, 1);
+  if (collection.length === 0) {
+    delete existingCollect[collectName];
+  }
+  await fs.writeFile('collect.json', JSON.stringify(existingCollect, null, 2));
+
+  res.json({ message: `Item '${id}' deleted from '${collectName}'.` });
+});
+
+
+
 
 app.listen(8080);
