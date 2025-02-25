@@ -1,0 +1,28 @@
+{
+    "manga": [
+        {
+            "image": "assets/manga1sliding.jpg",
+            "name": "One Piece"
+        },
+        {
+            "image": "assets/manga1sliding.jpg",
+            "name": "One Piece"
+        },
+        {
+            "image": "assets/manga1sliding.jpg",
+            "name": "One Piece"
+        },
+        {
+            "image": "assets/manga1sliding.jpg",
+            "name": "One Piece"
+        },
+        {
+            "image": "assets/manga1sliding.jpg",
+            "name": "One Piece"
+        },
+        {
+            "image": "assets/manga1sliding.jpg",
+            "name": "One Piece"
+        }
+    ]
+}
