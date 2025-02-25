@@ -188,7 +188,4 @@ app.delete('/collect/:collectName/:id', async (req, res) => {
   res.json({ message: `Item '${id}' deleted from '${collectName}'.` });
 });
 
-
-
-
-app.listen(8080);
+module.exports = app;
