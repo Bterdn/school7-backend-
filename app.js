@@ -9,6 +9,7 @@ const { getStoredCollect, storeCollect } = require('./data/collect');
 const app = express();
 
 app.use(bodyParser.json());
+// test commit, push
 
 app.use((req, res, next) => {
   // Attach CORS headers
