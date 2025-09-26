@@ -1,25 +1,172 @@
 {
-    "users": [
-        {
-            "email": "bymbaa@gmail.com",
-            "password": "pass123",
-            "firstname": "byambaa",
-            "lastname": "bold",
-            "id": "0.8054339040212659"
-        },
-        {
-            "email": "bold@gmail.com",
-            "password": "p1234",
-            "firstname": "bold",
-            "lastname": "ankhbatar",
-            "id": "0.00736592247388268"
-        },
-        {
-            "email": "bb@gmail.com",
-            "password": "password123",
-            "firstname": "bat",
-            "lastname": "bayar",
-            "id": "0.5224018313246688"
-        }
-    ]
+  "users": [
+    {
+      "name": "baterdene ",
+      "role": 2,
+      "subject": "",
+      "email": "baterdene@gmail.com",
+      "password": "123",
+      "id": "0.5284440504382482"
+    },
+    {
+      "name": "bilgune",
+      "role": 1,
+      "subject": { "name": "Мат" },
+      "email": "bilgune@gmail.com",
+      "password": "123",
+      "id": "0.867475153004376"
+    },
+    {
+      "name": "bbbbold",
+      "role": 2,
+      "subject": "",
+      "email": "bold@gmail.com",
+      "password": "123",
+      "id": "0.34948658021451173"
+    },
+    {
+      "name": "gerel",
+      "role": 1,
+      "subject": { "name": "Мэдээллийн технологи" },
+      "email": "gerel@gmail.com",
+      "password": "123",
+      "id": "0.1433825031825"
+    },
+    {
+      "name": "uuree",
+      "role": 1,
+      "subject": { "name": "Физик" },
+      "email": "uuree1@gmail.com",
+      "password": "123",
+      "id": "0.6439857783432288"
+    },
+    {
+      "name": "bayar",
+      "role": 2,
+      "subject": "",
+      "email": "bayar@mongol.com",
+      "password": "123",
+      "id": "0.5474783063688828"
+    },
+    {
+      "name": "urnaa",
+      "role": 1,
+      "subject": { "name": "Уран-зохиол" },
+      "email": "urnaa@gmail.com",
+      "password": "123",
+      "id": "0.757889331939612"
+    },
+    {
+      "name": "test",
+      "role": { "name": "Багш", "code": 1 },
+      "subject": { "name": "Биологи" },
+      "email": "baterd@gmail.com",
+      "password": "123",
+      "id": "0.658896263860034"
+    },
+    {
+      "name": "test",
+      "role": { "name": "Багш", "code": 1 },
+      "subject": "biologi",
+      "email": "biologi@mail.com",
+      "password": "123",
+      "id": "0.9140202433358029"
+    },
+    {
+      "name": "testt",
+      "role": { "name": "Багш", "code": 1 },
+      "subject": "math",
+      "email": "math@mail.com",
+      "password": "123",
+      "id": "0.22287160716585053"
+    },
+    {
+      "name": "baterdene",
+      "role": { "name": "Багш", "code": 1 },
+      "subject": "",
+      "email": "bataa@mail.com",
+      "password": "123",
+      "id": "0.3376807606563983"
+    },
+    {
+      "name": "testing",
+      "role": { "name": "Багш", "code": 1 },
+      "subject": "",
+      "email": "testing@mail.com",
+      "password": "123",
+      "id": "0.8926013897681477"
+    },
+    {
+      "name": "test",
+      "role": { "name": "Багш", "code": 1 },
+      "subject": "",
+      "email": "testing",
+      "password": "123",
+      "id": "0.20781204495562244"
+    },
+    {
+      "name": "test",
+      "role": { "name": "Сурагч", "code": "2" },
+      "subject": "",
+      "email": "testt@mail.com",
+      "password": "123",
+      "id": "0.9727673301474724"
+    },
+    {
+      "name": "test",
+      "role": { "name": "Багш", "code": "1" },
+      "subject": "",
+      "email": "test@mail.com",
+      "password": "123",
+      "id": "0.016881722903398177"
+    },
+    {
+      "name": "test",
+      "role": { "name": "Багш", "code": "1" },
+      "subject": "",
+      "email": "test@mail.com",
+      "password": "123]",
+      "id": "0.20156677781779853"
+    },
+    {
+      "name": "tungalag",
+      "role": "1",
+      "subject": "Math",
+      "email": "tunga@gmail.com",
+      "password": "123",
+      "id": "0.5515851557543461"
+    },
+    {
+      "name": "jargalsaihan",
+      "role": "2",
+      "subject": "",
+      "email": "jargalsaihan@gmail.com",
+      "password": "123",
+      "id": "0.2214934422782291"
+    },
+    {
+      "name": "bold",
+      "role": "2",
+      "subject": "",
+      "email": "1@mail.com",
+      "password": "123",
+      "id": "0.07789925647545748"
+    },
+    {
+      "name": "Бат-эрдэнэ",
+      "role": "2",
+      "subject": "",
+      "email": "bat@mail.com",
+      "password": "123",
+      "id": "0.4627237373690227"
+    },
+    {
+      "name": "test",
+      "role": "1",
+      "subject": "хими",
+      "email": "@mail.com",
+      "password": "123",
+      "id": "0.8337969684065976"
+    }
+  ]
 }
