@@ -1,3 +1,5 @@
+//
+
 const express = require("express");
 const bodyParser = require("body-parser");
 
@@ -223,20 +225,6 @@ app.delete("/collect/:collectName/:id", async (req, res) => {
 module.exports = app;
 
 // Start the server
-
-const express = require("express");
-const cors = require("cors");
-
-const apps = express();
-
-// CORS тохиргоо
-// "*" нь бүх frontend-д зөвшөөрөх
-apps.use(cors({ origin: "*" }));
-
-// Жишээ route
-apps.get("/hello", (req, res) => {
-  res.json({ message: "Hello from backend!" });
-});
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
